@@ -5182,6 +5182,8 @@ components:
           $ref: '#/components/schemas/Location'
         timezone:
           type: object
+          nullable: true
+          description: null when no time zone covers the point (for example, open ocean)
           properties:
             id:
               type: string
@@ -5189,20 +5191,24 @@ components:
               example: "America/New_York"
             name:
               type: string
-              description: Human-readable timezone name
-              example: "Eastern Time"
-            utc_offset:
+              description: Current abbreviation
+              example: "EST"
+            offset:
               type: string
               description: Current UTC offset
               example: "-05:00"
-            dst_offset:
+            offset_hours:
+              type: number
+              description: Current UTC offset in hours
+              example: -5
+            current_time:
               type: string
-              nullable: true
-              description: DST offset (if applicable)
-              example: "-04:00"
+              format: date-time
+              description: Current time in that zone
+              example: "2026-11-26T08:39:12-05:00"
             is_dst:
               type: boolean
-              description: Whether currently in DST
+              description: Whether daylight saving time is in effect now
               example: false
         meta:
           $ref: '#/components/schemas/Meta'
